@@ -1,0 +1,28 @@
+/* 1a - charli damelio pink theme - trendy pink with proper contrast */
+/* this theme captures that social media influencer pink vibe with WCAG compliance */
+
+:root {
+    /* 1b - primary COLOR for text, borders, shadows (proper contrast) */
+    --kelewele-primary-color: #C71585;
+    
+    /* 1c - primary gradient for backgrounds only */
+    --kelewele-primary-gradient: linear-gradient(135deg, #FF69B4 0%, #FFB6C1 50%, #FF69B4 100%);
+    
+    /* 1d - deeper pink for contrast */
+    --kelewele-secondary-color: #8B1538;
+    
+    /* 1e - full token set for consistent theming */
+    --kelewele-bg: #FFF5F8;
+    --kelewele-surface: #FFFFFF;
+    --kelewele-text: #2A0D1D;
+    --kelewele-border: #F0C2CC;
+    
+    /* 1f - pink highlight effect */
+    --kelewele-gloss: rgba(255, 255, 255, 0.5);
+    
+    /* 1g - pink shadow for depth */
+    --kelewele-shadow: rgba(199, 21, 133, 0.3);
+    
+    /* 1h - white accent for clean highlights */
+    --kelewele-accent: #FFFFFF;
+  }

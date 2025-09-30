@@ -1,0 +1,24 @@
+/* 1a - swiftie lavender theme - purple and lavender dreamy vibes */
+/* this theme captures that taylor swift lavender haze aesthetic */
+
+:root {
+    /* 1b - lavender purple color (solid) */
+    --kelewele-primary-color: #9370DB;
+    
+    /* 1c - lavender gradient for backgrounds */
+    --kelewele-primary-gradient: linear-gradient(135deg, #9370DB 0%, #DDA0DD 50%, #9370DB 100%);
+    
+    /* 1d - deep purple for contrast */
+    --kelewele-secondary-color: #663399;
+    
+    /* 1e - core ui tokens */
+    --kelewele-bg: #F8F5FF;
+    --kelewele-surface: #FFFFFF;
+    --kelewele-text: #2D1B3D;
+    --kelewele-border: #D6C7E6;
+    
+    /* 1f - effect tokens */
+    --kelewele-gloss: rgba(255, 255, 255, 0.5);
+    --kelewele-shadow: rgba(102, 51, 153, 0.3);
+    --kelewele-accent: #F0E6FF;
+  }

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelewele Stats</title>
+</head>
+<body>
+  <!-- 1A - Sticky overlay markup template -->
+  <!-- This HTML is loaded by content.js and injected into VSCO pages -->
+  <!-- All styles come from brain/content.css -->
+  <!-- All JavaScript logic lives in brain/content.js -->
+
+  <div class="kelewele-sticky" id="keleweleSticky">
+    <!-- 1B - Header with branding -->
+    <div class="kelewele-sticky-header">
+      <h3>Kelewele</h3>
+    </div>
+
+    <!-- 1C - Stats section showing live gallery data -->
+    <div class="kelewele-sticky-stats">
+      <!-- 1D - Active VSCO tabs count -->
+      <div class="stat-item">
+        <span class="stat-label">Active Tabs:</span>
+        <span class="stat-value" id="activeTabs">0</span>
+      </div>
+
+      <!-- 1E - Media count from current gallery -->
+      <div class="stat-item">
+        <span class="stat-label">Media:</span>
+        <span class="stat-value" id="mediaCount">0</span>
+      </div>
+
+      <!-- 1F - Latest post date parsed from gallery -->
+      <div class="stat-item">
+        <span class="stat-label">Latest:</span>
+        <span class="stat-value" id="latestPost">N/A</span>
+      </div>
+
+      <!-- 1G - Posts per day calculation -->
+      <div class="stat-item">
+        <span class="stat-label">Posts/day:</span>
+        <span class="stat-value" id="postsPerDay">N/A</span>
+      </div>
+
+      <!-- 1H - Last time user viewed this profile -->
+      <div class="stat-item">
+        <span class="stat-label">Last viewed:</span>
+        <span class="stat-value" id="lastViewed">N/A</span>
+      </div>
+
+      <!-- 1I - Total saved items count -->
+      <div class="stat-item">
+        <span class="stat-label">Saved:</span>
+        <span class="stat-value" id="savedCount">0</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Kelewele",
+  "version": "1.0.0",
+  "description": "VSCO gallery enhancement with click-to-save, themes, and stats overlay",
+  
+  "action": {
+    "default_popup": "pages/popup.html",
+    "default_title": "Kelewele"
+  },
+  
+  "background": {
+    "service_worker": "background.js"
+  },
+  
+  "content_scripts": [{
+    "matches": ["*://*.vsco.co/*/gallery*"],
+    "js": ["brain/content.js"],
+    "css": ["brain/content.css"],
+    "run_at": "document_idle"
+  }],
+  
+  "permissions": [
+    "storage",
+    "tabs",
+    "activeTab"
+  ],
+  
+  "host_permissions": [
+    "*://*.vsco.co/*"
+  ],
+  
+  "web_accessible_resources": [{
+    "resources": [
+      "icons/*.png",
+      "themes/*.css",
+      "pages/sticky.html",
+      "games/*.html",
+      "games/*.js"
+    ],
+    "matches": ["*://*.vsco.co/*", "<all_urls>"]
+  }],
+  
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}

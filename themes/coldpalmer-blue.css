@@ -1,0 +1,28 @@
+/* 1a - cold palmer blue theme - cool blue aesthetic with good contrast */
+/* this theme provides a professional cool blue vibe */
+
+:root {
+    /* 1b - primary COLOR for text, borders, shadows */
+    --kelewele-primary-color: #1E3A8A;
+    
+    /* 1c - primary gradient for backgrounds only */
+    --kelewele-primary-gradient: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 50%, #3B82F6 100%);
+    
+    /* 1d - deeper blue for contrast */
+    --kelewele-secondary-color: #1E40AF;
+    
+    /* 1e - full token set for consistent theming */
+    --kelewele-bg: #F8FAFC;
+    --kelewele-surface: #FFFFFF;
+    --kelewele-text: #0F172A;
+    --kelewele-border: #CBD5E1;
+    
+    /* 1f - blue highlight effect */
+    --kelewele-gloss: rgba(255, 255, 255, 0.4);
+    
+    /* 1g - blue shadow for depth */
+    --kelewele-shadow: rgba(30, 58, 138, 0.3);
+    
+    /* 1h - light blue accent */
+    --kelewele-accent: #DBEAFE;
+  }

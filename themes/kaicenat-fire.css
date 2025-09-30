@@ -1,0 +1,24 @@
+/* 1a - kai cenat fire theme - red and orange fire energy */
+/* this theme brings that high energy streaming fire vibe */
+
+:root {
+    /* 1b - fire red color (solid) */
+    --kelewele-primary-color: #FF4500;
+    
+    /* 1c - fire gradient for backgrounds */
+    --kelewele-primary-gradient: linear-gradient(135deg, #FF4500 0%, #DC143C 50%, #FF4500 100%);
+    
+    /* 1d - deep red for contrast */
+    --kelewele-secondary-color: #B22222;
+    
+    /* 1e - core ui tokens */
+    --kelewele-bg: #FFF5F0;
+    --kelewele-surface: #FFFFFF;
+    --kelewele-text: #2A0A00;
+    --kelewele-border: #FFB380;
+    
+    /* 1f - effect tokens */
+    --kelewele-gloss: rgba(255, 255, 255, 0.4);
+    --kelewele-shadow: rgba(178, 34, 34, 0.4);
+    --kelewele-accent: #FFE4CC;
+  }

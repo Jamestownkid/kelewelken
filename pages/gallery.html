@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelewele Gallery</title>
+  
+  <!-- 1A - Open Props for consistent design system -->
+  <link rel="stylesheet" href="https://unpkg.com/open-props">
+  <link rel="stylesheet" href="https://unpkg.com/open-props/normalize.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/open-props/buttons.min.css">
+  
+  <style>
+    /* 1B - Gallery page base styles */
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, var(--kelewele-primary, #FF6B35), var(--kelewele-secondary, #FF1493));
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* 1C - Main container */
+    #gallery {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* 1D - Header styles */
+    h1 {
+      color: white;
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      text-align: center;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    /* 1E - Filter and sort controls */
+    #gallery-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    #gallery-controls p {
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    #gallery-controls div {
+      display: flex;
+      gap: 1rem;
+    }
+
+    /* 1F - Select and input styling */
+    select, input[type="text"] {
+      padding: 0.75rem 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      font-size: 1rem;
+      backdrop-filter: blur(10px);
+    }
+
+    select option {
+      background: #333;
+      color: white;
+    }
+
+    input[type="text"]::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* 1G - Gallery grid layout */
+    #gallery-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* 1H - Individual item card */
+    .gallery-item {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    /* 1I - Item header with thumbnail and delete */
+    .item-header {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .item-thumbnail {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .item-delete {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      border: none;
+      color: #ff4444;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .item-delete:hover {
+      background: #ff4444;
+      color: white;
+      transform: scale(1.1);
+    }
+
+    /* 1J - Item content section */
+    .item-content {
+      padding: 1.25rem;
+      color: white;
+    }
+
+    .item-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .item-title a {
+      color: white;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .item-title a:hover {
+      opacity: 0.8;
+    }
+
+    .item-meta {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-bottom: 0.5rem;
+    }
+
+    .item-ken-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      font-weight: 600;
+      margin-top: 0.75rem;
+    }
+
+    /* 1K - Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: white;
+    }
+
+    .empty-state h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      opacity: 0.9;
+    }
+
+    .empty-state p {
+      font-size: 1rem;
+      opacity: 0.7;
+    }
+
+    /* 1L - Loading state */
+    .loading {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: white;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- 2A - Main gallery container -->
+  <div id="gallery">
+    <h1>Kelewele Gallery</h1>
+    
+    <!-- 2B - Controls for filtering and sorting -->
+    <div id="gallery-controls">
+      <p id="item-count">Loading...</p>
+      
+      <div>
+        <!-- 2C - Sort dropdown -->
+        <select id="sort-select">
+          <option value="Date Desc">Date Desc</option>
+          <option value="Date Asc">Date Asc</option>
+          <option value="Title Desc">Title Desc</option>
+          <option value="Title Asc">Title Asc</option>
+          <option value="Ken Desc">Ken Desc</option>
+          <option value="Ken Asc">Ken Asc</option>
+        </select>
+        
+        <!-- 2D - Filter input -->
+        <input type="text" id="filter-input" placeholder="Filter items...">
+      </div>
+    </div>
+
+    <!-- 2E - Gallery items container -->
+    <div id="gallery-items">
+      <div class="loading">Loading saved items...</div>
+    </div>
+  </div>
+
+  <!-- 2F - Load gallery logic -->
+  <script src="../brain/gallery.js"></script>
+</body>
+</html>

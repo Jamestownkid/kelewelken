@@ -1,0 +1,243 @@
+/* 1A - Content script styles for Kelewele extension */
+/* Handles sticky overlay panel and ken badge styling */
+/* Uses CSS variables for theming consistency */
+
+/* 1B - CSS variables read from storage */
+:root {
+    --kelewele-primary: #FF6B35;
+    --kelewele-secondary: #FF1493;
+    --kelewele-buttons: rgba(255, 255, 255, 0.25);
+  }
+  
+  /* 1C - Sticky overlay panel positioned top right */
+  .kelewele-sticky {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    width: 280px;
+    background: linear-gradient(135deg, 
+      rgba(255, 107, 53, 0.95), 
+      rgba(255, 20, 147, 0.95));
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    z-index: 999999;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease;
+  }
+  
+  /* 1D - Hide sticky by default until enabled */
+  .kelewele-sticky.hidden {
+    display: none;
+  }
+  
+  /* 1E - Hover effect for sticky panel */
+  .kelewele-sticky:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  }
+  
+  /* 1F - Sticky header styling */
+  .kelewele-sticky-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  }
+  
+  .kelewele-sticky-header h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+  }
+  
+  .sticky-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    font-size: 24px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+  
+  .sticky-close:hover {
+    background: rgba(255, 255, 255, 0.4);
+  }
+  
+  /* 1G - Stats section layout */
+  .kelewele-sticky-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  /* 1H - Individual stat item styling */
+  .stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    transition: background 0.2s;
+  }
+  
+  .stat-item:hover {
+    background: rgba(255, 255, 255, 0.25);
+  }
+  
+  /* 1I - Stat label and value typography */
+  .stat-label {
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0.9;
+  }
+  
+  .stat-value {
+    font-size: 14px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  
+  /* 1J - Click mode toggle styling */
+  .stat-toggle {
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  .stat-toggle label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  
+  .stat-toggle input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+  }
+  
+  /* 2A - Ken badge overlay on clicked tiles */
+  .kelewele-fire-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    width: 32px;
+    height: 32px;
+    background: rgba(255, 107, 53, 0.95);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    pointer-events: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    animation: badgePopIn 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+  
+  .kelewele-fire-badge img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+  }
+  
+  /* 2B - Badge pop in animation */
+  @keyframes badgePopIn {
+    from {
+      transform: scale(0);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  
+  /* 2D - Toast notification for saves */
+  .kelewele-toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 1000000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: opacity 0.3s;
+  }
+  
+  .kelewele-toast.fade {
+    opacity: 0;
+  }
+  
+  /* 3A - Click mode cursor indicator */
+  .kelewele-click-mode {
+    cursor: crosshair !important;
+  }
+  
+  .kelewele-click-mode figure,
+  .kelewele-click-mode img,
+  .kelewele-click-mode [class*="Image"] {
+    cursor: crosshair !important;
+  }
+  
+  /* 3B - Reduced motion support for accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    .kelewele-sticky,
+    .kelewele-badge,
+    .kelewele-toast {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+  
+  /* 3C - Responsive adjustments for smaller screens */
+  @media (max-width: 768px) {
+    .kelewele-sticky {
+      width: 240px;
+      top: 60px;
+      right: 10px;
+      padding: 16px;
+    }
+  
+    .stat-item {
+      padding: 6px 10px;
+    }
+  
+    .stat-label {
+      font-size: 12px;
+    }
+  
+    .stat-value {
+      font-size: 13px;
+    }
+  }
+  
+  /* 3D - High contrast mode support */
+  @media (prefers-contrast: high) {
+    .kelewele-sticky {
+      border: 2px solid white;
+    }
+  
+    .stat-item {
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+  }

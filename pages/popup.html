@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelewele</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 400px;
+      height: 550px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, var(--kelewele-primary), var(--kelewele-secondary));
+      color: #fff;
+      overflow: hidden;
+      position: relative;
+    }
+
+    :root{
+      --kelewele-primary: #FF6B35;
+      --kelewele-secondary: #8B5CF6;
+      --kelewele-buttons: #D946EF;
+    }
+
+    .popup-container{
+      position: relative;
+      width: 100%;
+      height: 100%;
+      perspective: 1000px;
+    }
+
+    .popup-front, .popup-back{
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transition: transform 0.6s ease;
+      padding: 20px;
+      padding-bottom: 80px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .popup-front{ transform: rotateY(0deg); z-index: 2; }
+    .popup-back{ transform: rotateY(180deg); z-index: 1; }
+
+    .popup-container.flipped .popup-front{ transform: rotateY(180deg); z-index: 1; }
+    .popup-container.flipped .popup-back{ transform: rotateY(0deg); z-index: 2; }
+
+    /* Header with animated icons */
+    .header-container{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .header-icon{
+      width: 32px;
+      height: 32px;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .header-icon:first-child{ animation-delay: 0s; }
+    .header-icon:last-child{ animation-delay: 1s; }
+
+    @keyframes pulse{
+      0%, 100%{ transform: scale(1); opacity: 0.8; }
+      50%{ transform: scale(1.15); opacity: 1; }
+    }
+
+    /* B-1 (revised): headers now have bottom margin for spacing */
+    h1, h2{
+      font-size: 24px;
+      font-weight: 700;
+      text-align: center;
+      color: #fff;
+      background: var(--kelewele-buttons);
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.3);
+      box-shadow: 0 0 15px rgba(255,255,255,0.2);
+      margin-bottom: 14px; /* new: creates space under "Theme Studio" */
+    }
+
+    .button-grid{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    button{
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: var(--kelewele-buttons);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 1px solid rgba(255,255,255,0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    button::before{
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    button:hover::before{
+      width: 300px;
+      height: 300px;
+    }
+
+    button:hover{
+      filter: brightness(1.2);
+      transform: translateY(-2px);
+      box-shadow: 0 0 20px rgba(255,255,255,0.4);
+    }
+
+    button:active{ transform: translateY(0); }
+
+    .toggle-container{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      margin-bottom: 16px;
+      background: var(--kelewele-buttons);
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    .toggle-label{ font-size: 13px; font-weight: 600; }
+
+    .toggle-switch{
+      position: relative;
+      width: 56px;
+      height: 28px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.3);
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .toggle-switch .toggle-slider{
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.3s;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .toggle-switch.active{
+      background: rgba(76, 175, 80, 0.8);
+    }
+
+    .toggle-switch.active .toggle-slider{
+      transform: translateX(28px);
+    }
+
+    .footer-link{
+      margin-top: auto;
+      text-align: center;
+      padding-top: 8px;
+      margin-bottom: 8px;
+    }
+
+    .footer-link a{
+      color: rgba(255,255,255,0.95);
+      text-decoration: none;
+      font-size: 10px;
+      text-shadow: 0 0 8px rgba(255,255,255,0.6);
+      font-weight: 500;
+    }
+
+    .footer-link a:hover{
+      text-shadow: 0 0 15px rgba(255,255,255,1);
+    }
+
+    /* Game Mode button at bottom left */
+    .game-mode-btn{
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      padding: 10px 16px;
+      background: rgba(0,0,0,0.7);
+      border-radius: 8px;
+      border: 2px solid rgba(255,255,255,0.3);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      z-index: 998;
+      color: #fff;
+    }
+
+    .game-mode-btn:hover{
+      background: rgba(0,0,0,0.9);
+      border-color: rgba(255,255,255,0.6);
+      transform: scale(1.05);
+    }
+
+    /* Game overlay - fullscreen over popup */
+    .game-overlay{
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.95);
+      z-index: 10000;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .game-overlay.active{
+      display: flex;
+    }
+
+    .game-container{
+      width: 360px;
+      height: 480px;
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      border-radius: 12px;
+      border: 2px solid rgba(255,255,255,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game-close{
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255,0,0,0.8);
+      border: none;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .game-selector{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      padding: 30px;
+    }
+
+    .game-option{
+      padding: 30px 15px;
+      background: linear-gradient(135deg, var(--kelewele-primary), var(--kelewele-secondary));
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 2px solid rgba(255,255,255,0.2);
+    }
+
+    .game-option:hover{
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(255,255,255,0.3);
+    }
+
+    .game-option-title{
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .game-option-desc{
+      font-size: 10px;
+      opacity: 0.8;
+    }
+
+    /* Flipper button */
+    .flipper-button{
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      font-size: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      background: var(--kelewele-buttons);
+      border: 2px solid rgba(255,255,255,0.4);
+      cursor: pointer;
+      transition: transform 0.3s;
+      box-shadow: 0 0 20px rgba(255,255,255,0.3);
+    }
+
+    .flipper-button:hover{
+      transform: rotate(15deg) scale(1.1);
+      box-shadow: 0 0 30px rgba(255,255,255,0.5);
+    }
+
+    .flipper-button.spinning{
+      animation: spinFlipper 0.8s ease-in-out;
+    }
+
+    .flipper-button.spinning-reverse{
+      animation: spinFlipperReverse 0.8s ease-in-out;
+    }
+
+    @keyframes spinFlipper{
+      0%{ transform: rotate(0deg) scale(1); }
+      50%{ transform: rotate(180deg) scale(1.2); }
+      100%{ transform: rotate(360deg) scale(1); }
+    }
+
+    @keyframes spinFlipperReverse{
+      0%{ transform: rotate(0deg) scale(1); }
+      50%{ transform: rotate(-180deg) scale(1.2); }
+      100%{ transform: rotate(-360deg) scale(1); }
+    }
+
+    /* Color pickers - smaller */
+    .color-picker-group{
+      margin-bottom: 8px;
+    }
+
+    .color-picker-label{
+      display: block;
+      margin-bottom: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    input[type="color"]{
+      width: 100%;
+      height: 28px;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 8px;
+      cursor: pointer;
+      background: transparent;
+    }
+
+    select{
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 8px;
+      background: var(--kelewele-buttons);
+      color: #fff;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    select option{
+      background: #333;
+      color: #fff;
+    }
+
+    /* Action buttons - only 2 now */
+    .action-buttons{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* Ken animations */
+    .ken-animation{
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 160px;
+      height: 160px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: 9999;
+      filter: drop-shadow(0 0 20px rgba(255,255,255,0.8));
+    }
+
+    .ken-animation.spinning{
+      opacity: 1;
+      animation: spinKenFast 0.8s ease-in-out;
+    }
+
+    @keyframes spinKenFast{
+      0%{ transform: translate(-50%, -50%) rotate(0deg) scale(0.5); opacity: 0; }
+      50%{ transform: translate(-50%, -50%) rotate(180deg) scale(1.3); opacity: 1; }
+      100%{ transform: translate(-50%, -50%) rotate(360deg) scale(1); opacity: 0; }
+    }
+
+    .ken-animation.spinning.reverse{
+      animation: spinKenFastReverse 0.8s ease-in-out;
+    }
+
+    @keyframes spinKenFastReverse{
+      0%{ transform: translate(-50%, -50%) rotate(0deg) scale(0.5); opacity: 0; }
+      50%{ transform: translate(-50%, -50%) rotate(-180deg) scale(1.3); opacity: 1; }
+      100%{ transform: translate(-50%, -50%) rotate(-360deg) scale(1); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      *{ animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <img class="ken-animation" id="kenFront" alt="Ken front" style="display:none;">
+  <img class="ken-animation" id="kenBack" alt="Ken back" style="display:none;">
+
+  <button class="flipper-button" id="flipperBtn" aria-label="Flip panel">&#9889;</button>
+  
+  <!-- Game Mode button bottom left -->
+  <button class="game-mode-btn" id="gameModeBtn">Game Mode</button>
+
+  <!-- Game overlay - shows when Game Mode clicked -->
+  <div class="game-overlay" id="gameOverlay">
+    <div class="game-container" id="gameContainer">
+      <button class="game-close" id="gameClose">✕</button>
+      
+      <!-- Game selector screen -->
+      <div class="game-selector" id="gameSelector">
+        <div class="game-option" data-game="bubble">
+          <div class="game-option-title">Bubble Pop</div>
+          <div class="game-option-desc">Match colors fast!</div>
+        </div>
+        <div class="game-option" data-game="memory">
+          <div class="game-option-title">Memory Match</div>
+          <div class="game-option-desc">Find pairs</div>
+        </div>
+        <div class="game-option" data-game="snake">
+          <div class="game-option-title">Snake Classic</div>
+          <div class="game-option-desc">Eat & grow</div>
+        </div>
+        <div class="game-option" data-game="flood">
+          <div class="game-option-title">Color Flood</div>
+          <div class="game-option-desc">Fill the board</div>
+        </div>
+        <div class="game-option" data-game="reaction">
+          <div class="game-option-title">Reaction Test</div>
+          <div class="game-option-desc">Click fast!</div>
+        </div>
+      </div>
+
+      <!-- Game iframes load here with reduced height -->
+      <iframe id="gameFrame" style="display:none; width:100%; height:100%; border:none; background:#000;"></iframe>
+    </div>
+  </div>
+
+  <div class="popup-container" id="popupContainer">
+    
+    <div class="popup-front">
+      <div class="header-container">
+        <img class="header-icon" src="../icons/48.png" alt="icon">
+        <h1>Kelewele</h1>
+        <img class="header-icon" src="../icons/48.png" alt="icon">
+      </div>
+
+      <div class="button-grid">
+        <button id="galleryBtn">Gallery</button>
+        <button id="editorBtn">Editor</button>
+      </div>
+
+      <div class="toggle-container">
+        <span class="toggle-label">Kentastic</span>
+        <div class="toggle-switch active" id="kentasticToggle" role="switch" aria-checked="true" tabindex="0">
+          <div class="toggle-slider"></div>
+        </div>
+      </div>
+
+      <div class="button-grid">
+        <button id="kendalBtn">Kendal</button>
+        <button id="refreshBtn">Refresh</button>
+      </div>
+
+      <div class="footer-link">
+        <a href="https://sparklylabz.com" target="_blank" rel="noopener">Brought to you by sparklylabz.com</a>
+      </div>
+    </div>
+
+    <div class="popup-back">
+      <h2>Theme Studio</h2>
+
+      <select id="themePreset">
+        <option value="kelewele-orange">Kelewele Orange</option>
+        <option value="coldpalmer-blue">Cold Palmer Blue</option>
+        <option value="swiftie-lavender">Swiftie Lavender</option>
+        <option value="kaicenat-fire">Kai Cenat Fire</option>
+        <option value="charlidamelio-pink">Charli D'Amelio Pink</option>
+        <option value="ishowspeed-electric">IShowSpeed Electric</option>
+        <option value="camillaarujo-gold">Camilla Arujo Gold</option>
+        <option value="vsco-blackwhite">VSCO Black/White</option>
+      </select>
+
+      <div class="color-picker-group">
+        <label class="color-picker-label" for="primaryColor">Primary</label>
+        <input type="color" id="primaryColor" value="#FF6B35" />
+      </div>
+
+      <div class="color-picker-group">
+        <label class="color-picker-label" for="secondaryColor">Secondary</label>
+        <input type="color" id="secondaryColor" value="#8B5CF6" />
+      </div>
+
+      <div class="color-picker-group">
+        <label class="color-picker-label" for="buttonColor">Buttons</label>
+        <input type="color" id="buttonColor" value="#D946EF" />
+      </div>
+
+      <div class="action-buttons">
+        <button id="resetBtn">Reset</button>
+        <button id="backupBtn">Backup</button>
+      </div>
+
+      <div class="footer-link">
+        <a href="https://sparklylabz.com" target="_blank" rel="noopener">Brought to you by sparklylabz.com</a>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="../brain/popup.js"></script>
+</body>
+</html>

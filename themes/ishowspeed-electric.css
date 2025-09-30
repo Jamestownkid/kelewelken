@@ -1,0 +1,24 @@
+/* 1a - ishowspeed electric theme - high energy electric blue */
+/* this theme captures that high energy streaming vibe */
+
+:root {
+    /* 1b - electric blue color (solid) */
+    --kelewele-primary-color: #00BFFF;
+    
+    /* 1c - electric gradient for backgrounds */
+    --kelewele-primary-gradient: linear-gradient(135deg, #00BFFF 0%, #1E90FF 50%, #00BFFF 100%);
+    
+    /* 1d - deep electric blue for contrast */
+    --kelewele-secondary-color: #0066CC;
+    
+    /* 1e - core ui tokens */
+    --kelewele-bg: #F0FAFF;
+    --kelewele-surface: #FFFFFF;
+    --kelewele-text: #001A33;
+    --kelewele-border: #B3E0FF;
+    
+    /* 1f - effect tokens */
+    --kelewele-gloss: rgba(255, 255, 255, 0.6);
+    --kelewele-shadow: rgba(0, 102, 204, 0.4);
+    --kelewele-accent: #E6F7FF;
+  }
